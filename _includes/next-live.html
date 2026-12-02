@@ -12,7 +12,7 @@
           <span class="next-live-venue">{% if event.venue %}{{ event.venue }}{% endif %}{% if event.city %}（{{ event.city }}）{% endif %}</span>
           {% endif %}
         </div>
-        <span class="next-live-link-label">{{ event.url_label | default: "チケット・イベント情報" }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        <span class="next-live-link-label">{% if include.lang == "en" %}Ticket &amp; event info{% else %}{{ event.url_label | default: "チケット・イベント情報" }}{% endif %} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
       </a>
     </li>
     {% endfor %}
@@ -20,7 +20,11 @@
   {% else %}
   <p class="next-live-empty">
     <i class="fa-solid fa-fire" aria-hidden="true"></i>
+    {% if include.lang == "en" %}
+    No upcoming shows announced yet. This page will be updated as soon as new live info is released.
+    {% else %}
     今後の公演情報は未定です。発表次第、ここに掲載します。
+    {% endif %}
   </p>
   {% endif %}
 </section>
