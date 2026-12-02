@@ -1,11 +1,24 @@
-# 公演予定（トップページ・イベントページの Next Live ブロックに表示）
-# 公演が確定したらコメントを外して追記する。日付の古い順に書く。
-# date は YYYY-MM-DD の文字列（例: "2027-01-15"）。
+# 公演・イベント参加予定（トップページ・イベントページの Next Live ブロックに表示）
+# 公演が確定したら 1 件ずつ追記する。日付の古い順に書く。
 #
+# フィールド:
+#   event     イベント名
+#   date      開催日 YYYY-MM-DD の文字列（例: "2027-01-15"）
+#   venue     会場
+#   city      都市（任意）
+#   url       イベント・チケット情報の URL
+#   url_label リンクに付くラベル（任意・省略時は「チケット・イベント情報」）
+#
+# 例:
 # - event: "UMA Chaos Fes. vol.5"
 #   date: "2027-01-15"
 #   venue: "某所"
 #   city: "東京"
 #   url: "https://livepocket.jp/e/xxxxx"
 #   url_label: "チケット・イベント情報"
-[]
+- event: "M3-2027春"
+  date: "2027-04-25"
+  venue: "東京流通センター(TRC) 第一・第二展示場"
+  city: "東京"
+  url: "https://www.m3net.jp/attendance/"
+  url_label: "イベント情報（M3公式）"
