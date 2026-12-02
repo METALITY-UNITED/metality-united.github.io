@@ -1,0 +1,11 @@
+# 公演予定（トップページ・イベントページの Next Live ブロックに表示）
+# 公演が確定したらコメントを外して追記する。日付の古い順に書く。
+# date は YYYY-MM-DD の文字列（例: "2027-01-15"）。
+#
+# - event: "UMA Chaos Fes. vol.5"
+#   date: "2027-01-15"
+#   venue: "某所"
+#   city: "東京"
+#   url: "https://livepocket.jp/e/xxxxx"
+#   url_label: "チケット・イベント情報"
+[]
