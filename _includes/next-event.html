@@ -1,0 +1,30 @@
+<section class="next-event" aria-labelledby="next-event-title">
+  <h2 id="next-event-title">Next Event</h2>
+  {% if site.data.upcoming.size > 0 %}
+  <ul class="next-event-list">
+    {% for event in site.data.upcoming %}
+    <li>
+      <a class="next-event-item" href="{{ event.url }}" target="_blank" rel="noopener noreferrer">
+        <time class="next-event-date" datetime="{{ event.date | date_to_xmlschema }}">{{ event.date | date: "%Y.%m.%d" }}</time>
+        <div class="next-event-info">
+          <span class="next-event-event">{{ event.event }}</span>
+          {% if event.venue or event.city %}
+          <span class="next-event-venue">{% if event.venue %}{{ event.venue }}{% endif %}{% if event.city %}（{{ event.city }}）{% endif %}</span>
+          {% endif %}
+        </div>
+        <span class="next-event-link-label">{% if include.lang == "en" %}Ticket &amp; event info{% else %}{{ event.url_label | default: "チケット・イベント情報" }}{% endif %} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="next-event-empty">
+    <i class="fa-solid fa-fire" aria-hidden="true"></i>
+    {% if include.lang == "en" %}
+    No upcoming shows announced yet. This page will be updated as soon as new live info is released.
+    {% else %}
+    今後の公演情報は未定です。発表次第、ここに掲載します。
+    {% endif %}
+  </p>
+  {% endif %}
+</section>
